@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8086/api/reservations/2/refuser?acteurId=7
+method: PATCH
+queryParams:
+  acteurId: "7"
+body:
+  type: json
+  content: ""
+order: 10000

@@ -1,5 +1,5 @@
 $kind: http-request
-url: http://localhost:8086/vehicule/delete/1
+url: http://localhost:8086/vehicule/delete/3
 method: DELETE
 body:
   type: json

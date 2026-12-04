@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8086/vehicule/getByCategorie/SUV
+method: GET
+order: 11000

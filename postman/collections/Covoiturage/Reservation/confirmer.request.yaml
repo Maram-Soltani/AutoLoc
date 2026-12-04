@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8086/api/reservations/2/confirmer?acteurId=2
+method: PATCH
+queryParams:
+  acteurId: "2"
+body:
+  type: json
+  content: ""
+order: 5000

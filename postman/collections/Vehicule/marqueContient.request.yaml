@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8086/vehicule/marqueContient?chaine=ren
+method: GET
+queryParams:
+  chaine: ren
+order: 7000

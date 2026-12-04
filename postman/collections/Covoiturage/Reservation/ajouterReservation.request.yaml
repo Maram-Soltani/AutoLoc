@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8086/api/reservations
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"trajetId\": 2,\r
+
+    \  \"passagerId\": 7,\r
+
+    \  \"nbPlaces\": 3,\r
+
+    \  \"prixUnitaire\": 16.50\r
+
+    }"
+order: 1000

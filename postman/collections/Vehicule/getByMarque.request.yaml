@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8086/vehicule/getByMarque/Renault
+method: GET
+order: 6000

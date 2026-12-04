@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8086/api/reservations/2/annuler
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"annuleePar\": 6,\r
+
+    \  \"motif\": \"Empêchement\"\r
+
+    }"
+order: 6000

@@ -1,8 +1,10 @@
 package org.example.autoloc.entities;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import java.util.List;
 import java.util.ArrayList;
 import jakarta.persistence.*;
-import jakarta.persistence.Entity;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,7 +19,6 @@ import java.math.BigDecimal;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
 public class Vehicule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,8 +27,9 @@ public class Vehicule {
     String marque;
     String modelo;
     CategorieVehicule categorie;
-    BigDecimal  tarifJournalier;
+    BigDecimal tarifJournalier;
     StatutVehicule statut;
+
     @ManyToOne
     @JoinColumn(name = "agence_id")
     private Agence agence;
@@ -44,5 +46,6 @@ public class Vehicule {
             joinColumns = @JoinColumn(name = "vehicule_id"),
             inverseJoinColumns = @JoinColumn(name = "equipement_id")
     )
+    @JsonIgnoreProperties("vehicules")
     private List<Equipement> equipements = new ArrayList<>();
 }

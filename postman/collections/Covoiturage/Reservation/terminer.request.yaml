@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8086/api/reservations/2/terminer?acteurId=7
+method: PATCH
+queryParams:
+  acteurId: "7"
+order: 11000

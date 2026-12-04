@@ -1,4 +1,5 @@
 package org.example.autoloc.entities;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;
@@ -19,6 +20,10 @@ public class Equipement {
     Long idEquipement;
     String libelle;
 
+    @JsonIgnoreProperties("equipements")
     @ManyToMany(mappedBy = "equipements")
     private List<Vehicule> vehicules = new ArrayList<>();
+
+
+
 }

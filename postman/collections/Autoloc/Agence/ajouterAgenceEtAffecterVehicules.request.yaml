@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:8086/agence/ajouterAgenceEtAffecterVehicules
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"nom\": \"Agence Sousse\",\r
+
+    \  \"adresse\": \"Sousse\",\r
+
+    \  \"vehicules\": [\r
+
+    \    { \"marque\": \"Renault\", \"modele\": \"Clio\", \"immatriculation\": \"123 TUN 4567\" },\r
+
+    \    { \"marque\": \"Peugeot\", \"modele\": \"208\", \"immatriculation\": \"234 TUN 5678\" }\r
+
+    \  ]\r
+
+    }"
+order: 1000

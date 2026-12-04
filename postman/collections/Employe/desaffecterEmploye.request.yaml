@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8086/employe/desaffecter/1
+method: PUT
+body:
+  type: json
+  content: ""
+order: 5000

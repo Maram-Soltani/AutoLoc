@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8086/vehicule/desaffecterEquipement/6/2
+method: PUT
+order: 5000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8086/vehicule/getByAgence/10
+method: GET
+order: 13000

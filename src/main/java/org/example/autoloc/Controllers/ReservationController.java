@@ -10,6 +10,7 @@ import java.util.List;
 @RestController
 @AllArgsConstructor
 @RequestMapping("/reservation")
+
 public class ReservationController {
 
     private IReservationService reservationService;
@@ -41,5 +42,16 @@ public class ReservationController {
     public void deleteReservation(
             @PathVariable Long idReservation) {
         reservationService.supprimerReservationById(idReservation);
+    }
+
+    //JSQL
+    @GetMapping("/getByClient/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+    //4
+    @GetMapping("/countByClient")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
     }
 }

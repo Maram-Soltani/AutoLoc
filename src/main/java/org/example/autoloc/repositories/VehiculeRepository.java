@@ -1,8 +1,10 @@
 package org.example.autoloc.repositories;
+
 import org.example.autoloc.entities.enums.CategorieVehicule;
 import java.math.BigDecimal;
 import java.util.List;
-
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.example.autoloc.entities.Vehicule;
 import org.example.autoloc.entities.enums.StatutVehicule;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,6 +12,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
+
     // Scénario 1 : véhicules d'une marque précise
     List<Vehicule> findByMarque(String marque);
 
@@ -38,4 +41,15 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByTarifJournalierLessThan(BigDecimal tarif);
 
     // Scénario 10
-    List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif);}
+    List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif);
+
+    // =====  JPQL =====
+
+    // Véhicules appartenant à une agence donnée
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> retrieveVehiculesByAgence(@Param("idAgence") Long idAgence);
+
+    // Nombre de véhicules par agence (JPQL, GROUP BY)
+    @Query("SELECT a.nom, COUNT(v) FROM Vehicule v JOIN v.agence a GROUP BY a.idAgence, a.nom")
+    List<Object[]> countVehiculesByAgence();
+}

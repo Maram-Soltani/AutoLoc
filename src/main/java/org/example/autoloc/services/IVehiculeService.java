@@ -26,5 +26,8 @@ public interface IVehiculeService {
     List<Vehicule> rechercherDisponibles();                               // 3
     List<Vehicule> rechercherModeleCommencePar(String debut);             // 6
     List<Vehicule> rechercherTarifInferieurA50();                         // 9
-    List<Vehicule> rechercherTarifSuperieurOuEgalA80();                   // 10
+    List<Vehicule> rechercherTarifSuperieurOuEgalA80();// 10
+
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+    List<Object[]> countVehiculesByAgence();
 }

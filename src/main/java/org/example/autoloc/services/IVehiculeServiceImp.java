@@ -159,4 +159,15 @@ public class IVehiculeServiceImp implements IVehiculeService {
     public List<Vehicule> rechercherTarifSuperieurOuEgalA80() {
         return vehiculeRepository.findByTarifJournalierGreaterThanEqual(new BigDecimal("80"));
     }
+    // JSQL
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.retrieveVehiculesByAgence(idAgence);
+    }
+
+    //3
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
 }

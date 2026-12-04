@@ -9,4 +9,9 @@ public interface IReservationService {
     List<Reservation> consulterReservations();
     Reservation consulterReservationById(long idReservation);
     void supprimerReservationById(long idReservation);
+
+    //jsql
+    List<Reservation> getReservationsByClient(Long idClient);
+    //4
+    List<Object[]> countReservationsByClient();
 }

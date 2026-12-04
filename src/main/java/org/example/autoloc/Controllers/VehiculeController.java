@@ -112,4 +112,14 @@ public class VehiculeController {
     public List<Vehicule> tarifSuperieurEgal80() {
         return vehiculeService.rechercherTarifSuperieurOuEgalA80();
     }
+    //JSQL
+    @GetMapping("/getByAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+    //3
+    @GetMapping("/countByAgence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
 }
